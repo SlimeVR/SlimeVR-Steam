@@ -133,7 +133,7 @@ jobs:
           buildDescription: "CI Build for release"
           rootPath: .
           depot1Path: release/windows
-          depot1InstallScriptPath: release/windows
+          depot1InstallScriptPath: release/windows/Installscript.vdf
           depot2Path: release/linux
           #depot3path: release/macos
           releaseBranch: actions
