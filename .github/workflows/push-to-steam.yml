@@ -87,7 +87,7 @@ jobs:
           unzip slimevr-openvr-driver-x64-linux.zip -d temp_linux_driver
           mv temp_linux_driver/slimevr/* release/linux/
           rm -rf temp_linux_driver
-      # --- End of Linx x64 ---
+      # --- End of Linux x64 ---
 
       # --- Start of Linux aarch64 ---
       - name: "Get Linux ARM64 release"
