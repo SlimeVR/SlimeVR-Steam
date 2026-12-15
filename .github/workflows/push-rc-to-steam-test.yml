@@ -141,7 +141,7 @@ jobs:
           buildDescription: "SlimeVR Server ${{ env.LATEST_SERVER_TAG }} - Driver ${{ env.LATEST_DRIVER_TAG }}"
           rootPath: .
           depot1Path: release/windows
-          depot1InstallScriptPath: release/windows
+          depot1InstallScriptPath: release/windows/Installscript.vdf
           depot2Path: release/linux
           #depot3path: release/macos
           releaseBranch: test
