@@ -125,7 +125,7 @@ jobs:
           mv scripts/drivercleanup.bat release/windows/drivercleanup.bat
 
       - name: "Deploy to steam"
-        uses: game-ci/steam-deploy@v3
+        uses: game-ci/steam-deploy@v3.3.0
         with:
           username: ${{ secrets.STEAM_USERNAME }}
           configVdf: ${{ secrets.STEAM_CONFIG_VDF }}
@@ -133,7 +133,7 @@ jobs:
           buildDescription: "CI Build for release"
           rootPath: .
           depot1Path: release/windows
-          depot1InstallScriptPath: release/windows
+          depot1InstallScriptPath: release/windows/Installscript.vdf
           depot2Path: release/linux
           #depot3path: release/macos
           releaseBranch: actions
