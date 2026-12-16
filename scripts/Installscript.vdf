@@ -2,8 +2,8 @@
 {
     "Firewall"
     {
-        "SlimeVR JRE"    "%INSTALLDIR%\\x64\\jre\\bin\\java.exe"
-        "SlimeVR"        "%INSTALLDIR%\\x64\\slimevr.exe"
+        "SlimeVR JRE"    "%INSTALLDIR%\\jre\\bin\\java.exe"
+        "SlimeVR"        "%INSTALLDIR%\\slimevr.exe"
     }
     "Run Process"
     {
