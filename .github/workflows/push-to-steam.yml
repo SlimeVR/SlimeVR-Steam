@@ -52,13 +52,24 @@ jobs:
           version: "tags/${{ env.DRIVER_TAG }}"
           file: "slimevr-openvr-driver-win64.zip"
 
-      - name: Unpack Windows assets
+      - name: Unpack Windows and shared driver assets
         run: |
           unzip -o SlimeVR-win64.zip -d depots/windows/
           rm SlimeVR-win64.zip
 
           unzip slimevr-openvr-driver-win64.zip -d temp_win_driver
-          mv temp_win_driver/slimevr/* depots/windows/
+
+          mkdir depots/shared
+          # Only move the driver's bin folder to the architecture-specific depot,
+          # other files are not specific to any architecture or operating system
+          for f in temp_win_driver/slimevr/*; do
+            if [[ "$(basename "$f")" == "bin" ]]; then
+              mv "$f" depots/windows/
+            else
+              mv "$f" depots/shared/
+            fi
+          done
+
           rm -rf temp_win_driver slimevr-openvr-driver-win64.zip
       # --- End of Windows ---
 
@@ -83,7 +94,8 @@ jobs:
           rm -f data.tar.xz control.tar.gz debian-binary SlimeVR-amd64.deb
 
           unzip slimevr-openvr-driver-x64-linux.zip -d temp_linux_driver
-          mv temp_linux_driver/slimevr/* depots/linux/x64/
+          # Only move bin folder, others are in shared depot (see 'Unpack Windows and shared driver assets' step)
+          mv temp_linux_driver/slimevr/bin depots/linux/x64/
           rm -rf temp_linux_driver slimevr-openvr-driver-x64-linux.zip
       # --- End of Linux x64 ---
 
@@ -108,7 +120,8 @@ jobs:
           rm -f data.tar.xz control.tar.gz debian-binary SlimeVR-aarch64.deb
 
           unzip slimevr-openvr-driver-aarch64-linux.zip -d temp_linux_arm_driver
-          mv temp_linux_arm_driver/slimevr/* depots/linux/aarch64/
+          # Only move bin folder, others are in shared depot (see 'Unpack Windows and shared driver assets' step)
+          mv temp_linux_arm_driver/slimevr/bin depots/linux/aarch64/
           rm -rf temp_linux_arm_driver slimevr-openvr-driver-aarch64-linux.zip
       # --- End of Linux aarch64 ---
 
@@ -129,9 +142,15 @@ jobs:
           appId: 3245490
           buildDescription: "SlimeVR Server version ${{ env.SERVER_TAG }} (driver ${{ env.DRIVER_TAG }})"
           rootPath: .
-          depot1Path: depots/windows
-          depot1InstallScriptPath: depots/windows/Installscript.vdf
-          depot2Path: depots/linux/x64
-          #depot3path: depots/macos
+          depot1Path: depots/shared
+          depot1Id: 3245495
+          depot2Path: depots/windows
+          depot2Id: 3245491
+          depot2InstallScriptPath: depots/windows/Installscript.vdf
+          depot3Path: depots/linux/x64
+          depot3Id: 3245492
           depot4Path: depots/linux/aarch64
+          depot4Id: 3245494
+          # depot5Path: depots/macos
+          # depot5Id: 3245493
           releaseBranch: ${{ env.BRANCH_NAME }}
