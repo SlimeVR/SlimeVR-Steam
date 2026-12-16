@@ -92,6 +92,8 @@ jobs:
           ar x SlimeVR-amd64.deb
           tar -xvf data.tar.xz -C depots/linux/x64/ --strip-components=3 "./opt/SlimeVR"
           rm -f data.tar.xz control.tar.gz debian-binary SlimeVR-amd64.deb
+          # Clean up unneeded files from the deb
+          rm -rf depots/linux/x64/{firewall/,resources/apparmor-profile}
 
           unzip slimevr-openvr-driver-x64-linux.zip -d temp_linux_driver
           # Only move bin folder, others are in shared depot (see 'Unpack Windows and shared driver assets' step)
@@ -118,6 +120,8 @@ jobs:
           ar x SlimeVR-aarch64.deb
           tar -xvf data.tar.xz -C depots/linux/aarch64/ --strip-components=3 "./opt/SlimeVR"
           rm -f data.tar.xz control.tar.gz debian-binary SlimeVR-aarch64.deb
+          # Clean up unneeded files from the deb
+          rm -rf depots/linux/aarch64/{firewall/,resources/apparmor-profile}
 
           unzip slimevr-openvr-driver-aarch64-linux.zip -d temp_linux_arm_driver
           # Only move bin folder, others are in shared depot (see 'Unpack Windows and shared driver assets' step)
