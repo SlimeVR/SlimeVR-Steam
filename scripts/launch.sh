@@ -7,7 +7,7 @@ ARCH="$(uname -m)"
 export JAVA_HOME="${SCRIPT_DIR}/jre"
 export LD_LIBRARY_PATH="${SCRIPT_DIR}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 
-ELECTRON_FLAGS=(--no-sandbox)
+ELECTRON_FLAGS=()
 # Only enable Vulkan on Frame, GPU drivers have artifacts on EGL
 # We don't want to enable this for desktop Linux since the Wayland
 # ozone platform is not compatible with Vulkan.
